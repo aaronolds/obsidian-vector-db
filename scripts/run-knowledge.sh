@@ -47,8 +47,8 @@ done
   exit 2
 }
 
-dotnet restore Knowledge.sln
-dotnet build Knowledge.sln --no-restore
+dotnet restore Knowledge.slnx
+dotnet build Knowledge.slnx --no-restore
 
 docker compose -f docker/docker-compose.yml up -d qdrant
 

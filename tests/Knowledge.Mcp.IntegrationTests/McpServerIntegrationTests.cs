@@ -371,7 +371,7 @@ public sealed class McpServerIntegrationTests
     private static string FindRepositoryRoot()
     {
         var current = new DirectoryInfo(AppContext.BaseDirectory);
-        while (current is not null && !File.Exists(Path.Combine(current.FullName, "Knowledge.sln")))
+        while (current is not null && !File.Exists(Path.Combine(current.FullName, "Knowledge.slnx")))
             current = current.Parent;
         return current?.FullName ?? throw new DirectoryNotFoundException("Could not locate repository root.");
     }

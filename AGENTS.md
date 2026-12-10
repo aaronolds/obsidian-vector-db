@@ -68,9 +68,9 @@ new functionality.
 Run commands from the repository root:
 
 ```sh
-dotnet restore Knowledge.sln
-dotnet build Knowledge.sln --no-restore
-dotnet test Knowledge.sln --no-build --no-restore
+dotnet restore Knowledge.slnx
+dotnet build Knowledge.slnx --no-restore
+dotnet test Knowledge.slnx --no-build --no-restore
 ```
 
 For focused changes, run the relevant project tests:

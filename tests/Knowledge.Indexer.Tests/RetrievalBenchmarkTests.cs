@@ -559,7 +559,7 @@ public sealed class RetrievalBenchmarkTests
     private static string FindRepositoryRoot()
     {
         var current = new DirectoryInfo(Directory.GetCurrentDirectory());
-        while (current is not null && !File.Exists(Path.Combine(current.FullName, "Knowledge.sln"))) current = current.Parent;
+        while (current is not null && !File.Exists(Path.Combine(current.FullName, "Knowledge.slnx"))) current = current.Parent;
         return current?.FullName ?? throw new DirectoryNotFoundException("Repository root was not found.");
     }
 

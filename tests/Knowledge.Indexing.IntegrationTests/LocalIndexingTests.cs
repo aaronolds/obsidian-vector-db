@@ -347,7 +347,7 @@ public sealed partial class LocalIndexingTests
             var directory = new DirectoryInfo(start);
             while (directory is not null)
             {
-                if (File.Exists(Path.Combine(directory.FullName, "Knowledge.sln"))) return directory.FullName;
+                if (File.Exists(Path.Combine(directory.FullName, "Knowledge.slnx"))) return directory.FullName;
                 directory = directory.Parent;
             }
         }

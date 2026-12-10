@@ -1,0 +1,21 @@
+<Solution>
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Folder Name="/src/">
+    <Project Path="src/Knowledge.Core/Knowledge.Core.csproj" />
+    <Project Path="src/Knowledge.Embeddings/Knowledge.Embeddings.csproj" />
+    <Project Path="src/Knowledge.Indexer/Knowledge.Indexer.csproj" />
+    <Project Path="src/Knowledge.Markdown/Knowledge.Markdown.csproj" />
+    <Project Path="src/Knowledge.Mcp/Knowledge.Mcp.csproj" />
+    <Project Path="src/Knowledge.Qdrant/Knowledge.Qdrant.csproj" />
+    <Project Path="src/Knowledge.Runtime/Knowledge.Runtime.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Knowledge.Embeddings.Tests/Knowledge.Embeddings.Tests.csproj" />
+    <Project Path="tests/Knowledge.Indexer.Tests/Knowledge.Indexer.Tests.csproj" />
+    <Project Path="tests/Knowledge.Mcp.Tests/Knowledge.Mcp.Tests.csproj" />
+  </Folder>
+</Solution>

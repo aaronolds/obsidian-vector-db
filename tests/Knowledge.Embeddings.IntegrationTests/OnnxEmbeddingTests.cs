@@ -147,7 +147,7 @@ public sealed class OnnxEmbeddingTests
     private static string FindRepositoryRoot()
     {
         for (var path = new DirectoryInfo(AppContext.BaseDirectory); path is not null; path = path.Parent)
-            if (File.Exists(Path.Combine(path.FullName, "Knowledge.sln"))) return path.FullName;
+            if (File.Exists(Path.Combine(path.FullName, "Knowledge.slnx"))) return path.FullName;
         throw new DirectoryNotFoundException("Cannot locate repository root for model integration tests.");
     }
 }

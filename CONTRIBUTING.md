@@ -10,9 +10,9 @@ Install a stable .NET 10 SDK compatible with `global.json`. From the repository
 root, run the same Release commands as GitHub CI:
 
 ```sh
-dotnet restore Knowledge.sln
-dotnet build Knowledge.sln --configuration Release --no-restore
-dotnet test Knowledge.sln --configuration Release --no-build --no-restore --logger trx --results-directory TestResults
+dotnet restore Knowledge.slnx
+dotnet build Knowledge.slnx --configuration Release --no-restore
+dotnet test Knowledge.slnx --configuration Release --no-build --no-restore --logger trx --results-directory TestResults
 ```
 
 The solution contains the asset-free Indexer and Embeddings unit suites.

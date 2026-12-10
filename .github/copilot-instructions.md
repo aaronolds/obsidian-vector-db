@@ -44,9 +44,9 @@ behavior. Copilot review supplements tests and maintainer review, not approval.
 Run from the repository root:
 
 ```sh
-dotnet restore Knowledge.sln
-dotnet build Knowledge.sln --configuration Release --no-restore
-dotnet test Knowledge.sln --configuration Release --no-build --no-restore
+dotnet restore Knowledge.slnx
+dotnet build Knowledge.slnx --configuration Release --no-restore
+dotnet test Knowledge.slnx --configuration Release --no-build --no-restore
 ```
 
 The solution's two unit suites require no model weights or Docker. The separate

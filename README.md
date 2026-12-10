@@ -64,8 +64,8 @@ server separately as described below.
 ## Restore and build
 
 ```sh
-dotnet restore Knowledge.sln
-dotnet build Knowledge.sln --no-restore
+dotnet restore Knowledge.slnx
+dotnet build Knowledge.slnx --no-restore
 ```
 
 ## Start Qdrant
@@ -422,7 +422,7 @@ queries. No secrets or cloud embedding service are required.
 ## Tests
 
 ```sh
-dotnet test Knowledge.sln --no-build --no-restore
+dotnet test Knowledge.slnx --no-build --no-restore
 ```
 
 `Knowledge.Indexer.Tests` and `Knowledge.Embeddings.Tests` require no model assets.

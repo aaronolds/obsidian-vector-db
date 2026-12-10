@@ -38,7 +38,7 @@ jobs:
 
       - name: Audit solution dependencies
         run: >-
-          dotnet restore Knowledge.sln --force
+          dotnet restore Knowledge.slnx --force
           -p:NuGetAudit=true -p:NuGetAuditMode=all -p:NuGetAuditLevel=low
           -p:TreatWarningsAsErrors=true
 
