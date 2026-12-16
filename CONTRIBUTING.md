@@ -6,7 +6,7 @@ cross-project contracts. Keep changes focused and document behavior changes.
 
 ## Build and unit tests
 
-Install a stable .NET 10 SDK compatible with `global.json`. From the repository
+Install a stable .NET 11 SDK compatible with `global.json`. From the repository
 root, run the same Release commands as GitHub CI:
 
 ```sh

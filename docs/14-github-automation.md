@@ -16,7 +16,7 @@ rollout steps below to activate and verify GitHub behavior.
 `.github/workflows/ci.yml` runs on PRs targeting `main`, pushes to `main`, and
 manual dispatch. The stable check name is **Build and unit tests**.
 
-It installs stable .NET 10 on `ubuntu-24.04`, compatible with `global.json`, then
+It installs stable .NET 11 on `ubuntu-24.04`, compatible with `global.json`, then
 restores, builds Release, and runs the solution's two asset-free unit suites.
 TRX results are uploaded after success or failure when available and retained
 for seven days. Build failures before test execution may have no test artifact.

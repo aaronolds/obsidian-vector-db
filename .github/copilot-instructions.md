@@ -1,6 +1,6 @@
 # Repository and review guidance
 
-This is a local-first .NET 10 knowledge platform for Obsidian vaults. Markdown
+This is a local-first .NET 11 knowledge platform for Obsidian vaults. Markdown
 is authoritative; Qdrant is rebuildable derived state. Implemented through
 Milestone 4: configuration/status, ingestion/chunk inspection, local embeddings,
 incremental indexing, and dense CLI search. Rebuild, benchmark evaluation,
@@ -17,7 +17,7 @@ behavior. Copilot review supplements tests and maintainer review, not approval.
   normalization, Obsidian semantics, and deterministic chunking. Embeddings owns
   local tokenization/ONNX. Qdrant owns the storage adapter and references Core.
   Indexer owns configuration, CLI, and orchestration. Mcp is a reserved shell.
-- Target net10.0; nullable references and warnings-as-errors are enabled.
+- Target net11.0; nullable references and warnings-as-errors are enabled.
   Preserve type safety, deterministic output/IDs, provenance, and existing UX.
 - Validate strongly typed configuration before network access. Relative vault
   and asset paths resolve against the selected configuration file's directory;
