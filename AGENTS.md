@@ -2,7 +2,7 @@
 
 ## Project overview
 
-This is a local-first .NET 10 knowledge platform for Obsidian vaults. Markdown
+This is a local-first .NET 11 knowledge platform for Obsidian vaults. Markdown
 files are the source of truth; Qdrant is intended to be rebuildable derived
 state. Milestones 1–8 and the POC are complete (2026-10-30): configuration and expanded status,
 Markdown ingestion/chunk inspection, local BGE-small embeddings,
@@ -48,7 +48,7 @@ new functionality.
 
 ## Engineering practices
 
-- Target `net10.0`; nullable reference types and implicit usings are enabled.
+- Target `net11.0`; nullable reference types and implicit usings are enabled.
 - Treat compiler warnings as errors. Preserve nullable safety and use existing
   patterns and dependencies rather than adding unnecessary abstractions.
 - Make focused changes and add or update tests for behavioral changes.

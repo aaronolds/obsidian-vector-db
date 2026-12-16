@@ -119,7 +119,7 @@ The POC is complete when:
 
 The Obsidian Knowledge Platform provides local semantic retrieval over an Obsidian Markdown vault for AI clients.
 
-Obsidian remains the human authoring interface and Markdown remains authoritative. A .NET 10 indexer parses Markdown, extracts semantic structure and metadata, creates embedding-ready chunks, generates local embeddings using `BAAI/bge-small-en-v1.5`, and writes those chunks into a local Qdrant instance.
+Obsidian remains the human authoring interface and Markdown remains authoritative. A .NET 11 indexer parses Markdown, extracts semantic structure and metadata, creates embedding-ready chunks, generates local embeddings using `BAAI/bge-small-en-v1.5`, and writes those chunks into a local Qdrant instance.
 
 A separate .NET MCP server provides read-only knowledge retrieval to AI clients. The MCP boundary hides retrieval implementation details so dense search can later evolve to hybrid search, reranking, or graph-assisted retrieval without changing the external contract.
 
@@ -166,7 +166,7 @@ flowchart LR
     U[User] --> O[Obsidian]
     O --> V[Markdown Vault]
 
-    V --> I[.NET 10 Indexer]
+    V --> I[.NET 11 Indexer]
     I --> E[Local Embedding Service]
     E --> I
     I --> Q[(Qdrant)]

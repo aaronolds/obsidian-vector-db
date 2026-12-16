@@ -1,6 +1,6 @@
 # Obsidian Knowledge Platform
 
-A local-first .NET 10 knowledge platform with authoritative Markdown and a
+A local-first .NET 11 knowledge platform with authoritative Markdown and a
 rebuildable Qdrant index. The architecture in `docs/` and decisions in `docs/adr/`
 govern implementation.
 
@@ -34,7 +34,7 @@ The temporary acceptance collection was removed and no notes were changed.
 
 ## Prerequisites
 
-- Stable .NET 10 SDK (`global.json` accepts .NET 10 feature-band updates).
+- Stable .NET 11 SDK (`global.json` accepts .NET 11 feature-band updates).
 - Docker with Docker Compose and a running Docker daemon.
 
 Run the following commands from the repository root.
@@ -100,7 +100,7 @@ dotnet run --project src/Knowledge.Indexer/Knowledge.Indexer.csproj --no-build -
 Or use the executable produced by the build (macOS/Linux):
 
 ```sh
-./src/Knowledge.Indexer/bin/Debug/net10.0/knowledge status
+./src/Knowledge.Indexer/bin/Debug/net11.0/knowledge status
 ```
 
 For an actual vault, override the path (macOS/Linux):
@@ -284,7 +284,7 @@ dotnet build src/Knowledge.Mcp/Knowledge.Mcp.csproj --configuration Release
     "obsidian-knowledge": {
       "command": "dotnet",
       "args": [
-        "/absolute/path/to/src/Knowledge.Mcp/bin/Release/net10.0/Knowledge.Mcp.dll",
+        "/absolute/path/to/src/Knowledge.Mcp/bin/Release/net11.0/Knowledge.Mcp.dll",
         "--config",
         "/absolute/path/to/knowledge.local.yaml"
       ]
@@ -457,7 +457,7 @@ leave partial state. Rerun `index` to repair missing/incomplete documents or
 
 ## GitHub automation and contributing
 
-The checked-in GitHub workflows define Linux .NET 10 Release build/unit-test CI
+The checked-in GitHub workflows define Linux .NET 11 Release build/unit-test CI
 and direct/transitive NuGet vulnerability audits. Dependabot configuration
 requests weekly NuGet, Actions, Docker Compose, and Python reference-tool updates.
 Normal PR checks do not download models or run the real-model/Qdrant integration
