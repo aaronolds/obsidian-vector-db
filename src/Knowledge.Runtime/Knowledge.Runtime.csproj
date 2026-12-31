@@ -7,6 +7,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="Qdrant.Client" />
     <ProjectReference Include="../Knowledge.Core/Knowledge.Core.csproj" />
     <ProjectReference Include="../Knowledge.Markdown/Knowledge.Markdown.csproj" />
     <ProjectReference Include="../Knowledge.Embeddings/Knowledge.Embeddings.csproj" />
