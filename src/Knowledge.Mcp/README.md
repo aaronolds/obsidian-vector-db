@@ -6,11 +6,12 @@ the shared dense retrieval service and requires pinned local model assets plus
 an existing compatible Qdrant collection, and `get_note`, which reads current
 eligible Markdown without model or Qdrant access.
 
-Build and launch the server with absolute paths:
+From the repository root, publish the Release executables once and launch the
+server with an absolute configuration path:
 
 ```sh
-dotnet build src/Knowledge.Mcp/Knowledge.Mcp.csproj --configuration Release
-dotnet /absolute/path/to/src/Knowledge.Mcp/bin/Release/net11.0/Knowledge.Mcp.dll \
+./scripts/publish-knowledge.sh
+/absolute/path/to/src/Knowledge.Mcp/bin/Release/net11.0/publish/Knowledge.Mcp \
   --config /absolute/path/to/knowledge.local.yaml
 ```
 
