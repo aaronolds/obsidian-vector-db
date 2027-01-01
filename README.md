@@ -34,19 +34,34 @@ The temporary acceptance collection was removed and no notes were changed.
 
 ## Prerequisites
 
-- Stable .NET 11 SDK (`global.json` accepts .NET 11 feature-band updates).
-- Docker with Docker Compose and a running Docker daemon.
+- Stable .NET 11 SDK for publishing (`global.json` accepts .NET 11 feature-band
+  updates). Running the published executables requires only the .NET 11 runtime,
+  which the SDK already installs.
+- Docker with Docker Compose and a running Docker daemon for the local Qdrant workflow.
 
 Run the following commands from the repository root.
 
-## Build, start Qdrant, and run
+## Publish once and run locally
 
-The Bash wrapper checks the installed .NET SDK and running Docker daemon,
-restores and builds the solution, starts Qdrant, waits for the configured gRPC
-endpoint to respond, and runs the requested CLI command. With no arguments it
-indexes using `knowledge.local.yaml` (a local configuration you must provide).
-Install the pinned model assets separately with `./scripts/setup-bge-model.sh`
-before indexing or searching.
+Publish both Release executables locally with the free .NET SDK (macOS/Linux):
+
+```sh
+./scripts/publish-knowledge.sh
+```
+
+- CLI executable `src/Knowledge.Indexer/bin/Release/net11.0/publish/knowledge`
+- MCP executable `src/Knowledge.Mcp/bin/Release/net11.0/publish/Knowledge.Mcp`
+
+Keep each executable in its publish folder alongside its dependencies. Run the
+publish script again after changing the application code or updating the checkout
+to a newer version. You can change configuration and vault files without
+republishing.
+
+The Bash wrapper starts local Qdrant, waits for the configured gRPC endpoint,
+and runs the published CLI without restoring packages or building. With no
+arguments it indexes using `knowledge.local.yaml` (a local configuration you
+must provide). Install the pinned model assets separately with
+`./scripts/setup-bge-model.sh` before indexing or searching.
 
 ```sh
 ./scripts/run-knowledge.sh
@@ -61,7 +76,7 @@ Qdrant remains running after the command finishes. Run only one index/rebuild
 process per collection. This wrapper launches the CLI; configure the stdio MCP
 server separately as described below.
 
-## Restore and build
+## Restore and build for development
 
 ```sh
 dotnet restore Knowledge.slnx
@@ -75,7 +90,7 @@ docker compose -f docker/docker-compose.yml up -d
 docker compose -f docker/docker-compose.yml ps
 ```
 
-Compose pins Qdrant to `v1.20.0`, stores data in the named
+Compose pins Qdrant to `v1.21.0`, stores data in the named
 `knowledge-local_qdrant-storage` volume, and publishes only `127.0.0.1:6334`
 (gRPC). REST, the dashboard, and cluster ports are not published. Telemetry is
 disabled. There are no credentials or initialization scripts. The `index` command
@@ -91,36 +106,32 @@ docker compose -f docker/docker-compose.yml down
 ## Run knowledge status
 
 The checked-in `knowledge.yaml` uses `./docs` as an existing demonstration vault.
-It reads no Markdown content and creates no collections. Run:
+It reads no Markdown content and creates no collections. Run the published CLI
+directly to check the current state without starting Qdrant:
 
 ```sh
-dotnet run --project src/Knowledge.Indexer/Knowledge.Indexer.csproj --no-build -- status
-```
-
-Or use the executable produced by the build (macOS/Linux):
-
-```sh
-./src/Knowledge.Indexer/bin/Debug/net11.0/knowledge status
+./src/Knowledge.Indexer/bin/Release/net11.0/publish/knowledge status
 ```
 
 For an actual vault, override the path (macOS/Linux):
 
 ```sh
 KNOWLEDGE_VAULT__PATH="/absolute/path/to/Obsidian" \
-  dotnet run --project src/Knowledge.Indexer/Knowledge.Indexer.csproj --no-build -- status
+  ./src/Knowledge.Indexer/bin/Release/net11.0/publish/knowledge status
 ```
 
 PowerShell equivalent:
 
 ```powershell
 $env:KNOWLEDGE_VAULT__PATH = 'C:\Users\you\Documents\Obsidian'
-dotnet run --project src/Knowledge.Indexer/Knowledge.Indexer.csproj --no-build -- status
+dotnet publish src/Knowledge.Indexer/Knowledge.Indexer.csproj --configuration Release --self-contained false
+.\src\Knowledge.Indexer\bin\Release\net11.0\publish\knowledge.exe status
 ```
 
 Select a different configuration file explicitly:
 
 ```sh
-dotnet run --project src/Knowledge.Indexer/Knowledge.Indexer.csproj --no-build -- status --config knowledge.local.yaml
+./src/Knowledge.Indexer/bin/Release/net11.0/publish/knowledge status --config knowledge.local.yaml
 ```
 
 Without `--config`, the file is `knowledge.yaml` in the current directory. Relative
@@ -147,7 +158,7 @@ Milestone 1 exposes a local inspection command that does not start Qdrant, load
 ONNX weights, or make network requests:
 
 ```sh
-dotnet run --project src/Knowledge.Indexer/Knowledge.Indexer.csproj --no-build -- \
+./src/Knowledge.Indexer/bin/Release/net11.0/publish/knowledge \
   chunks --config knowledge.yaml > chunks.ndjson
 ```
 
@@ -173,7 +184,7 @@ digest with:
 Then run the synthetic-vault demonstration:
 
 ```sh
-dotnet run --project src/Knowledge.Indexer/Knowledge.Indexer.csproj -- \
+./src/Knowledge.Indexer/bin/Release/net11.0/publish/knowledge \
   embeddings --config knowledge.milestone2.yaml > embeddings.ndjson
 ```
 
@@ -196,7 +207,7 @@ readable vault, and Qdrant running locally. Install the ONNX weights with
 `./scripts/setup-bge-model.sh`, start Qdrant as above, and run:
 
 ```sh
-dotnet run --project src/Knowledge.Indexer/Knowledge.Indexer.csproj -- \
+./src/Knowledge.Indexer/bin/Release/net11.0/publish/knowledge \
   index --config knowledge.milestone3.yaml
 ```
 
@@ -238,9 +249,9 @@ vault before searching:
 ```sh
 ./scripts/setup-bge-model.sh
 docker compose -f docker/docker-compose.yml up -d
-dotnet run --project src/Knowledge.Indexer/Knowledge.Indexer.csproj -- \
+./src/Knowledge.Indexer/bin/Release/net11.0/publish/knowledge \
   index --config knowledge.milestone4.yaml
-dotnet run --project src/Knowledge.Indexer/Knowledge.Indexer.csproj -- \
+./src/Knowledge.Indexer/bin/Release/net11.0/publish/knowledge \
   search "How does OBO work?" --config knowledge.milestone4.yaml
 ```
 
@@ -255,7 +266,7 @@ automatically.
 Optional arguments set the result count and exact filters:
 
 ```sh
-dotnet run --project src/Knowledge.Indexer/Knowledge.Indexer.csproj -- \
+./src/Knowledge.Indexer/bin/Release/net11.0/publish/knowledge \
   search "Front Door restrictions" --limit 10 --path Architecture/ --tag azure
 ```
 
@@ -271,20 +282,16 @@ state, so run `index` after notes are changed, deleted, excluded, or opted out.
 
 ## Use the MCP server
 
-Build the server and configure your MCP client to start its DLL with an absolute
-configuration path. For example:
-
-```sh
-dotnet build src/Knowledge.Mcp/Knowledge.Mcp.csproj --configuration Release
-```
+After running `./scripts/publish-knowledge.sh`, configure your MCP client to
+launch the published executable directly. Use absolute paths for the executable
+and configuration file.
 
 ```json
 {
   "mcpServers": {
     "obsidian-knowledge": {
-      "command": "dotnet",
+      "command": "/absolute/path/to/src/Knowledge.Mcp/bin/Release/net11.0/publish/Knowledge.Mcp",
       "args": [
-        "/absolute/path/to/src/Knowledge.Mcp/bin/Release/net11.0/Knowledge.Mcp.dll",
         "--config",
         "/absolute/path/to/knowledge.local.yaml"
       ]
@@ -326,7 +333,7 @@ Keep real-vault benchmark and report files under the ignored `eval/local/`
 directory because their paths and identifiers may be sensitive:
 
 ```sh
-dotnet run --project src/Knowledge.Indexer/Knowledge.Indexer.csproj -- \
+./src/Knowledge.Indexer/bin/Release/net11.0/publish/knowledge \
   evaluate --benchmark eval/local/retrieval-benchmark.json \
   --output eval/local/dense-baseline.json --config knowledge.local.yaml
 ```
@@ -355,7 +362,7 @@ after collection deletion can leave missing or partial derived state. The source
 Markdown is never changed.
 
 ```sh
-dotnet run --project src/Knowledge.Indexer/Knowledge.Indexer.csproj -- \
+./src/Knowledge.Indexer/bin/Release/net11.0/publish/knowledge \
   rebuild --config knowledge.milestone4.yaml
 ```
 
